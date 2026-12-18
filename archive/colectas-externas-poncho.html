@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colectas externas y registros móviles | INCUCAI | Argentina.gob.ar</title>
+<!-- Tipografía Encode Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<!-- CDN Bootstrap 3 y Font Awesome -->
+<link rel="stylesheet" href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- Estilos locales Poncho -->
+<link rel="stylesheet" href="../dist/css/poncho.min.css">
+<link rel="stylesheet" href="../dist/css/icono-arg.css">
+<style>
+  /* Solo ajustes mínimos sobre Poncho */
+  .colecta-card{height:100%;margin-bottom:20px}
+  .colecta-card .card-body{padding:15px 20px}
+  .colecta-card__fecha{font-size:1.15em;font-weight:700;color:#232D4F;margin:0}
+  .colecta-card__prov{text-transform:uppercase;font-size:.85em;letter-spacing:.04em;color:#555;margin:0 0 10px}
+  .colecta-card ul{margin:0 0 10px;padding:0;list-style:none}
+  .colecta-card li{margin-bottom:6px;display:flex;gap:8px}
+  .colecta-card li .fa{width:16px;margin-top:4px;color:#232D4F;text-align:center}
+  .colecta-card .label{margin-right:4px;display:inline-block}
+  .colectas-grid{display:flex;flex-wrap:wrap}
+  .colectas-grid>[class*="col-"]{display:flex}
+  .colectas-grid .colecta-card{width:100%}
+  #sin-resultados{display:none}
+  @media(max-width:767px){.colectas-grid{display:block}.colectas-grid>[class*="col-"]{display:block}}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Reemplazar por el header oficial de Argentina.gob.ar / INCUCAI (navbar Poncho) -->
+  <nav class="navbar navbar-default" role="navigation" style="margin-bottom:0;border-radius:0">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="https://www.argentina.gob.ar" aria-label="Argentina.gob.ar">Argentina<strong>.gob.ar</strong></a>
+      </div>
+      <ul class="nav navbar-nav navbar-right hidden-xs">
+        <li><a href="https://www.argentina.gob.ar/salud/incucai">INCUCAI</a></li>
+        <li><a href="https://preinscripcion.sintra.incucai.gov.ar">Preinscripción</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="container" id="main">
+
+  <ol class="breadcrumb m-t-2">
+    <li><a href="https://www.argentina.gob.ar">Inicio</a></li>
+    <li><a href="https://www.argentina.gob.ar/salud/incucai">INCUCAI</a></li>
+    <li class="active">Colectas externas y registros móviles</li>
+  </ol>
+
+  <section class="row">
+    <div class="col-md-9">
+      <h1>Colectas externas y registros móviles</h1>
+      <p class="lead">Para acercar la posibilidad de inscribirse como donante a la comunidad se realizan jornadas de inscripción en empresas, universidades y otras instituciones.</p>
+      <p>Los bancos de sangre y centros de inscripción por donación de sangre realizan <strong>colectas externas</strong> y los centros de inscripción por hisopado realizan <strong>registros móviles</strong>.</p>
+      <div class="alert alert-info" role="alert">
+        <div class="media">
+          <div class="media-left">
+            <i class="fa fa-info-circle fa-fw" aria-hidden="true"></i>
+          </div>
+          <div class="media-body">
+            <p class="margin-0"><strong>Informate</strong> acerca de las próximas colectas y registros móviles y sumate para que más personas encuentren su donante compatible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros" class="h3">Colectas y registros vigentes</h2>
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <form class="row" onsubmit="return false" role="search">
+          <div class="col-sm-4 form-group">
+            <label for="f-prov">Provincia</label>
+            <select id="f-prov" class="form-control"><option value="">Todas</option></select>
+          </div>
+          <div class="col-sm-4 form-group">
+            <label for="f-tipo">Tipo</label>
+            <select id="f-tipo" class="form-control">
+              <option value="">Todos</option>
+              <option value="S">Colecta externa – Sangre</option>
+              <option value="H">Registro móvil – Hisopado</option>
+            </select>
+          </div>
+          <div class="col-sm-4 form-group">
+            <label for="f-texto">Localidad o lugar</label>
+            <div class="input-group">
+              <input id="f-texto" type="text" class="form-control" placeholder="Ej: Rosario">
+              <span class="input-group-addon"><i class="fa fa-search" aria-hidden="true"></i></span>
+            </div>
+          </div>
+        </form>
+        <p class="text-muted m-b-0" id="contador" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="colectas-grid" id="lista"></div>
+    <div id="sin-resultados" class="alert alert-warning" role="status">
+      <div class="media">
+        <div class="media-left">
+          <i class="fa fa-info-circle fa-fw" aria-hidden="true"></i>
+        </div>
+        <div class="media-body">
+          <p class="margin-0">No hay colectas externas o registros móviles vigentes para los filtros elegidos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="m-t-3" style="background:#232D4F;color:#fff;padding:20px 0">
+  <div class="container">
+    <!-- Reemplazar por el footer oficial de Argentina.gob.ar -->
+    <small>INCUCAI – Instituto Nacional Central Único Coordinador de Ablación e Implante · Argentina.gob.ar</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var LINK="https://preinscripcion.sintra.incucai.gov.ar";
+  // [fecha, provincia, localidad, horario, lugar, dirección, tipo: S sangre / H hisopado / SH ambos]
+  var D=[
+  ["01/01/2026 al 31/12/2026","SANTA FE","LAS ROSAS","06:00 a 11:00 hs","SAMCO LAS ROSAS","PASO DE LOS ANDES 419","S"],
+  ["05/11/2026 al 05/12/2026","CAPITAL FEDERAL","CIUDAD AUTONOMA DE BUENOS AIRES","10:00 a 16:00 hs","EAIT","VENEZUELA 847","S"],
+  ["18/11/2026 al 19/11/2026","FORMOSA","FORMOSA","09:00 a 17:00 hs","CUCAIFOR - HTAL. DE ALTA COMPLEJIDAD JUAN D. PERON","GALPON \"G\" - AVDA. COSTANERA DE FORMOSA","H"],
+  ["19/11/2026","BUENOS AIRES","BOULOGNE","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","ANTONIO SAENZ 2157","S"],
+  ["19/11/2026","FORMOSA","FORMOSA","15:00 a 20:00 hs","CUCAIFOR - HTAL. DE ALTA COMPLEJIDAD JUAN D. PERON","CORDOBA 447","H"],
+  ["19/11/2026","LA PAMPA","SANTA ROSA","07:00 a 11:00 hs","HOSPITAL DR RENE FAVALORO","MANSILLA 476","S"],
+  ["19/11/2026","MISIONES","DOS DE MAYO","09:30 a 16:00 hs","CUCAIMIS","INTERSECCIÓN DE LA AV. PEDRO NÚNEZ Y SAN PABLO S/N","S"],
+  ["19/11/2026","SANTA FE","CHAÑAR LADEADO","09:00 a 13:00 hs","CUDAIO - LABORATORIO","JOSE FORESTO N°313","S"],
+  ["19/11/2026","SANTA FE","NELSON","08:00 a 12:00 hs","CUDAIO - LABORATORIO","SARMIENTO 630","S"],
+  ["20/11/2026","CAPITAL FEDERAL","CIUDAD AUTONOMA DE BUENOS AIRES","09:00 a 13:00 hs","EAIT","AV. AVELLANEDA 551","SH"],
+  ["20/11/2026","SANTA FE","SANTA FE","08:00 a 12:00 hs","CUDAIO - LABORATORIO","4 DE ENERO 2539","S"],
+  ["21/11/2026","BUENOS AIRES","VICENTE LOPEZ","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","GASPAR CAMPOS 791","S"],
+  ["24/11/2026","BUENOS AIRES","LIBERTAD","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","AV. CALLE REAL 2649","S"],
+  ["24/11/2026","CAPITAL FEDERAL","CIUDAD AUTONOMA DE BUENOS AIRES","09:00 a 13:00 hs","EAIT","MOZART 2300","SH"],
+  ["24/11/2026","SANTA CRUZ","CALETA OLIVIA","15:00 a 19:00 hs","HOSPITAL ZONAL PADRE PEDRO TARDIVO","RUTA 3, ACCESO SUR","S"],
+  ["24/11/2026","SANTA FE","SUNCHALES","09:00 a 13:00 hs","CUDAIO - LABORATORIO","INDEPENDENCIA 333","S"],
+  ["25/11/2026","BUENOS AIRES","VILLA BOSCH","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","PRES. ARTURO UMBERTO ILLIA 1060","S"],
+  ["25/11/2026","SANTA FE","SAN LORENZO","09:00 a 13:00 hs","CUDAIO - LABORATORIO","J.B ALBERDI N°3075","S"],
+  ["26/11/2026","BUENOS AIRES","DON TORCUATO","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","AV. ANGEL T. ALVEAR 1255","S"],
+  ["26/11/2026","SANTA FE","LAS PAREJAS","09:00 a 13:00 hs","CUDAIO - LABORATORIO","CALLE 20 Y 5","S"],
+  ["28/11/2026","MISIONES","IGUAZU","08:00 a 16:00 hs","CUCAIMIS","CALLE LOS CEDROS 287 ESQUINA OMBU","S"],
+  ["28/11/2026","SANTA CRUZ","RIO GALLEGOS","08:00 a 12:30 hs","CUCAI SANTA CRUZ","SOLIS Y COLON","SH"],
+  ["28/11/2026","SANTA FE","ROSARIO","08:00 a 11:00 hs","CENTRO DE ESPECIALIDADES MEDICAS AMBULATORIAS DE ROSARIO - CEMAR","SAN LUIS 2020 2DO PISO","S"],
+  ["28/11/2026","SANTA FE","SANTA FE","08:00 a 12:00 hs","CUDAIO - LABORATORIO","MARTIN ZAPATA 2829","S"],
+  ["30/11/2026","BUENOS AIRES","BERAZATEGUI","09:00 a 13:00 hs","LABORATORIO NACIONAL DE INMUNOGENETICA - INCUCAI","CALLE 114 N° 495","S"],
+  ["10/12/2026","SANTA CRUZ","RIO GALLEGOS","08:00 a 12:30 hs","CUCAI SANTA CRUZ","AV. KIRCHNER 863","SH"],
+  ["21/12/2026","SANTA CRUZ","RIO GALLEGOS","08:00 a 12:30 hs","CUCAI SANTA CRUZ","25 DE MAYO Y RAMON Y CAJAL","SH"]
+  ];
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var cap=function(s){return s.toLowerCase().replace(/(^|[\s.-])(\S)/g,function(m,a,b){return a+b.toUpperCase()})};
+
+  var provs=[];D.forEach(function(d){if(provs.indexOf(d[1])<0)provs.push(d[1])});
+  provs.sort().forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=cap(p);$("f-prov").appendChild(o)});
+
+  function card(d){
+    var s=d[6].indexOf("S")>-1,h=d[6].indexOf("H")>-1;
+    var labels=(s?'<span class="label label-danger"><i class="fa fa-tint" aria-hidden="true"></i> Colecta externa – Sangre</span>':'')+
+               (h?'<span class="label label-info"><i class="fa fa-stethoscope" aria-hidden="true"></i> Registro móvil – Hisopado</span>':'');
+    return '<div class="col-sm-6 col-md-4"><article class="card colecta-card"><div class="card-body">'+
+      '<h3 class="colecta-card__fecha">'+esc(d[0])+'</h3>'+
+      '<p class="colecta-card__prov">'+esc(d[1])+'</p>'+
+      '<ul>'+
+      '<li><i class="fa fa-clock-o" aria-hidden="true"></i><span>'+esc(d[3])+'</span></li>'+
+      '<li><i class="fa fa-map-marker" aria-hidden="true"></i><span><strong>'+esc(d[4])+'</strong><br>'+esc(d[5])+', '+esc(cap(d[2]))+'</span></li>'+
+      '</ul><p>'+labels+'</p>'+
+      (h?'<a class="btn btn-primary btn-md" href="'+LINK+'" target="_blank" rel="noopener">Preinscripción hisopados <i class="fa fa-external-link" aria-hidden="true"></i></a>':'')+
+      '</div></article></div>';
+  }
+
+  function render(){
+    var p=$("f-prov").value,t=$("f-tipo").value,q=$("f-texto").value.trim().toLowerCase();
+    var r=D.filter(function(d){
+      return (!p||d[1]===p)&&(!t||d[6].indexOf(t)>-1)&&(!q||(d[2]+" "+d[4]+" "+d[5]).toLowerCase().indexOf(q)>-1);
+    });
+    $("lista").innerHTML=r.map(card).join("");
+    $("sin-resultados").style.display=r.length?"none":"block";
+    $("contador").textContent=r.length+(r.length===1?" resultado":" resultados");
+  }
+  ["f-prov","f-tipo"].forEach(function(i){$(i).addEventListener("change",render)});
+  $("f-texto").addEventListener("input",render);
+  render();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/vendor/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>
